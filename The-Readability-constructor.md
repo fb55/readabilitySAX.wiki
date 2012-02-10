@@ -26,16 +26,37 @@ var readable = new Readability([<object> settings]);
 ###Methods
 
 #####`getTitle()`
+Returns an 
+
+#####`getNextPage()`
+Returns a string with the link to the next page. Returns an empty string when no links was found or `searchFurtherPages` is set to `false`.
 
 #####`getHTML()`
 
 #####`getText()`
 
-#####`getArticle(<String> type = "html")`
-Gets an object containing 
+#####`getEvents(<object> cbs)`
 
-#####`onopentagname(<String> name)`, `onattribute(<String> name, <String> value)` & `onclosetag(<String> name)`
-ReadabilitySAX should be used with `htmlparser2`. These methods are required for using 
+#####`setSkipLevel(<int> level)`
+`skipLevel` is a shortcut to allow more elements of the page.
+
+#####`getArticle(<String> type = "html")`
+Returns an object with the following properties:
+
+```javascript
+{
+    title: <String>,
+    nextPage: <String>,
+    textLength: <int>,
+    score: <int>,
+    html: <String> OR text: <String>
+}
+```
+
+If `html` or `text` is present depends on the type passed to the object. Possible values are `"html"` or `"text"`, otherwise, it defaults to `"html"`.
+
+#####`onopentagname(<String> name)`, `onattribute(<String> name, <String> value)`, `ontext(<String> text)`, `onclosetag(<String> name)` & `onreset()`
+These methods are for the parser, in most cases `htmlparser2`.
 
 ##Settings
 These are the options that one may pass to the Readability object:
