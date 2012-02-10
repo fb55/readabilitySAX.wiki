@@ -20,25 +20,43 @@ This will directly locate the `readabilitySAX.js` file inside the `readabilitySA
 The basic usage is:
 
 ```javascript
-var readable = new Readability([<object> settings]);
+var readable = new Readability(<object> settings = {});
 ```
 
 ###Methods
 
 #####`getTitle()`
-Returns an 
+Returns a string containing the pages title.
 
 #####`getNextPage()`
 Returns a string with the link to the next page. Returns an empty string when no links was found or `searchFurtherPages` is set to `false`.
 
 #####`getHTML()`
 
+Returns a string containing the HTML of the article.
+
 #####`getText()`
+
+Returns a string containing a formatted text representation of the article.
 
 #####`getEvents(<object> cbs)`
 
+When you need to work with the result, instead of passing the returned HTML to a parser, you may just call `getEvents`. The `cbs` object should have three methods:
+
+```javascript:
+{
+  onopentag: function(<str> name, <obj> attributes){ … }
+  ontext: function(<str> text){ … }
+  onclosetag: function(<str> name){ … }
+}
+```
+
 #####`setSkipLevel(<int> level)`
-`skipLevel` is a shortcut to allow more elements of the page.
+`skipLevel` is a shortcut to allow more elements of the page. There are three levels:
+
+1. `stripUnlikelyCandidates = false`
+2. `weightClasses = false`
+3. `cleanConditionally = false`
 
 #####`getArticle(<String> type = "html")`
 Returns an object with the following properties:
