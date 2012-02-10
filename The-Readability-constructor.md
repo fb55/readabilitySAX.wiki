@@ -25,13 +25,16 @@ var readable = new Readability([<object> settings]);
 
 ###Methods
 
-####`getHTML`
+#####`getTitle()`
 
-####`getText`
+#####`getHTML()`
 
-####`getArticle(<String> type = "html")`
+#####`getText()`
 
-####`onopentagname`, `onattribute` & `onclosetag`
+#####`getArticle(<String> type = "html")`
+Gets an object containing 
+
+#####`onopentagname(<String> name)`, `onattribute(<String> name, <String> value)` & `onclosetag(<String> name)`
 ReadabilitySAX should be used with `htmlparser2`. These methods are required for using 
 
 ##Settings
