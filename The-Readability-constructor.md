@@ -1,21 +1,21 @@
-##Getting the constructor
+## Getting the constructor
 In node, there are two ways of receiving the Readability object:
 
 1.
-````javascript
+```javascript
 var Readability = require("readabilitySAX").Readability;
 ```
 
 This will first get the file `node/index.js`, which requires `readabilitySAX.js` and returns it.
 
 2.
-````javascript
+```javascript
 var Readability = require("readabilitySAX/readabilitySAX.js");
 ```
 
 This will directly locate the `readabilitySAX.js` file inside the `readabilitySAX` dir inside your `node_modules`.
 
-##Usage
+## Usage
 
 The basic usage is:
 
@@ -23,23 +23,23 @@ The basic usage is:
 var readable = new Readability(<object> settings = {});
 ```
 
-###Methods
+### Methods
 
-#####`getTitle()`
+##### `getTitle()`
 Returns a string containing the pages title.
 
-#####`getNextPage()`
+##### `getNextPage()`
 Returns a string with the link to the next page. Returns an empty string when no links was found or `searchFurtherPages` is set to `false`.
 
-#####`getHTML()`
+##### `getHTML()`
 
 Returns a string containing the HTML of the article.
 
-#####`getText()`
+##### `getText()`
 
 Returns a string containing a formatted text representation of the article.
 
-#####`getEvents(<object> cbs)`
+##### `getEvents(<object> cbs)`
 
 When you need to work with the result, instead of passing the returned HTML to a parser, you may just call `getEvents`. The `cbs` object should have three methods:
 
@@ -51,14 +51,14 @@ When you need to work with the result, instead of passing the returned HTML to a
 }
 ```
 
-#####`setSkipLevel(<int> level)`
+##### `setSkipLevel(<int> level)`
 `skipLevel` is a shortcut to allow more elements of the page. There are three levels:
 
 1. `stripUnlikelyCandidates = false`
 2. `weightClasses = false`
 3. `cleanConditionally = false`
 
-#####`getArticle(<String> type = "html")`
+##### `getArticle(<String> type = "html")`
 Returns an object with the following properties:
 
 ```javascript
@@ -73,10 +73,10 @@ Returns an object with the following properties:
 
 If `html` or `text` is present depends on the type passed to the object. Possible values are `"html"` or `"text"`, otherwise, it defaults to `"html"`.
 
-#####`onopentagname(<String> name)`, `onattribute(<String> name, <String> value)`, `ontext(<String> text)`, `onclosetag(<String> name)` & `onreset()`
+##### `onopentagname(<String> name)`, `onattribute(<String> name, <String> value)`, `ontext(<String> text)`, `onclosetag(<String> name)` & `onreset()`
 These methods are for the parser, in most cases `htmlparser2`.
 
-##Settings
+## Settings
 These are the options that one may pass to the Readability object:
 
 * `stripUnlikelyCandidates`: Removes elements that probably don't belong to the article. Default: true
@@ -97,7 +97,7 @@ These are the options that one may pass to the Readability object:
 
 * `resolvePaths`: Indicates whether ".." and "." inside paths should be eliminated. Default: false
 
-##Example
+## Example
 
 ```javascript
 var Readability = require("readabilitySAX/readabilitySAX.js"),
